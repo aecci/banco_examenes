@@ -1,66 +1,46 @@
-# Banco de Exámenes — AECCI
+# Banco de Examenes AECCI
 
-Repositorio de materiales académicos de la Escuela de Ciencias de la Computación e Informática (ECCI), UCR, administrado por la Asociación de Estudiantes de Computación e Informática (AECCI).
+Archivo historico colaborativo de materiales academicos para estudiantes y docentes de la **Escuela de Ciencias de la Computacion e Informatica (ECCI)** de la Universidad de Costa Rica.
 
-## Estructura del repositorio
+---
 
-Los archivos están organizados en 5 niveles jerárquicos, desde lo general (año de carrera) hasta lo específico (material de un semestre concreto).
+## ¿Que es esto?
 
-```
-.
-├── Año_1
-│   ├── Ciclo_1
-│   │   ├── X_introduccion_a_la_computacion_CI0110
-│   │   └── X_introduccion_a_la_matematica_para_computacion_MA0291
-│   └── Ciclo_2
-│       ├── X_calculo_para_computacion_i_MA0293
-│       ├── X_estructuras_discretas_CI0111
-│       └── X_programacion_i_CI0112
-├── Año_2
-│   ├── Ciclo_1
-│   │   ├── X_algebra_lineal_para_computacion_MA0292
-│   │   └── ... (otros cursos)
-│   └── Ciclo_2
-│       └── ... (cursos)
-└── Año_3, Año_4, Optativas
-    └── ... (estructura similar)
-```
+El Banco de Examenes es un repositorio abierto donde la comunidad de la ECCI puede encontrar y compartir materiales academicos de cursos anteriores: examenes, apuntes, diapositivas, proyectos y mas.
 
-> Las carpetas prefijadas con `X_` son **placeholders temporales** sin contenido. Aparecen para mostrar la estructura completa del plan de estudios.
+El objetivo es **que el conocimiento no se pierda y sea fácil acceder a este.**
 
-### Contenido dentro de una instancia de curso
+---
 
-```
-Año_1/Ciclo_2/Programacion_I_CI0112/2025_Semestre_I/
-├── Carta_al_Estudiante_CI0112_I_2025.pdf
-├── 01_Material/
-│   ├── Tema_01_Punteros.pdf
-│   ├── Tema_02_Memoria_Dinamica.pdf
-│   └── Tema_03_Estructuras.pdf
-├── 02_Quices/
-│   ├── Quiz_1_Enunciado.pdf
-│   ├── Quiz_2_Enunciado.pdf
-│   └── Quiz_3_Enunciado.pdf
-└── 03_Examenes_Enunciados/
-    ├── Parcial_1_Enunciado.pdf
-    ├── Parcial_2_Enunciado.pdf
-    └── Final_Enunciado.pdf
-```
+## ¿Que hay disponible?
 
-## Contribuir
+Los materiales estan organizados por año, ciclo y curso. Actualmente el archivo cuenta con:
 
-### 01 · Agregar material
+- **15 cursos disponibles**
+- **172 archivos subidos**
+- Acceso gratuito y abierto para **toda** la comunidad
 
-Creá un pull request en este repositorio respetando la estructura detallada arriba. Tus cambios serán revisados antes de publicarse.
+---
 
-**Flujo:** Fork del repo → Agregás el material → Abrís un Pull Request → Se publica
+## ¿Como puedo contribuir?
 
-### 02 · Modificar o censurar
+Cualquier estudiante o docente puede contribuir. Consultando el archivo [CONTRIBUTING.md](./CONTRIBUTING.md) para ver el proceso paso a paso.
 
-Si necesitás eliminar o censurar información personal en un documento existente, también podés usar el mismo flujo de pull request.
+En resumen:
+1. Hacer un fork del repositorio
+2. Agregar los materiales en la carpeta correspondiente
+3. Abrir un Pull Request
+4. Una vez aprobado, se publica automáticamente
 
-### 03 · Archivos grandes
+O alternativamente, enviar los archivos directamente a **esteban.baires@ucr.ac.cr** y se agregarán.
 
-Si un archivo es demasiado grande para añadirse a Git, contactá a un administrador directamente:
+---
 
-📧 [bancoexamenes.ucr@gmail.com](mailto:bancoexamenes.ucr@gmail.com)
+## ⚠️ Lineamientos importantes
+
+- **No subir material con derechos de autor** (libros de texto, articulos pagos, etc.)
+- **No subir soluciones de tareas o proyectos en curso** -- solo materiales de ciclos anteriores
+- Los examenes con soluciones estan permitidos si son de ciclos ya finalizados
+- Cuidar la privacidad: no subir informacion personal de estudiantes o docentes
+
+---
