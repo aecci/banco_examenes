@@ -25,21 +25,49 @@ Los cursos estan organizados de la siguiente manera:
 ```
 Año_<X>
   └── Ciclo_<X>
-     └── <Nombre_curso>_<Código_curso>
+     └── <nombre_curso>_<CODIGO>
 ```
 
 **Ejemplo:**
 ```
 Año_1
  └── Ciclo_1
-    ├── Introduccion_a_la_computacion_CI0110
-    └── Introduccion_a_la_matematica_para_computacion_MA0291
+    ├── introduccion_a_la_computacion_CI0110
+    └── introduccion_a_la_matematica_para_computacion_MA0291
 ```
 
-Los **archivos** están organizados de la siguiente manera:
+### Nombre de la carpeta del curso
+
+- El nombre del curso va **en minusculas**, con palabras separadas por guion bajo `_` y **sin tildes ni ñ** (`diseno`, no `Diseño`).
+- Al final va el codigo del curso **en mayusculas y sin guion**: `CI0112`, no `ci0112` ni `CI-0112`.
+- Ejemplos: `programacion_i_CI0112`, `ecuaciones_diferenciales_MA1005`.
+- Usa la carpeta del curso que ya existe; no crees una nueva con otro nombre.
+- Las carpetas que empiezan con `X_` (por ejemplo `X_sistemas_operativos_CI0122`) son cursos que aun no tienen material. Podes agregar archivos ahi; al revisar el Pull Request se quita el prefijo `X_`.
+
+### Cursos optativos
+
+Los cursos optativos tienen sus propias carpetas en la raiz del repositorio, fuera de `Año_<X>`:
+
+```
+Optativas_Generales/                                   <- aqui va el material
+ └── computacion_en_la_nube_CI0159/
+Enfasis_Ciencias_Computacion_Optativas/                <- solo enlaces
+Enfasis_Ingenieria_Software_Optativas/                 <- solo enlaces
+Enfasis_Ingenieria_Tecnologias_Informacion_Optativas/  <- solo enlaces
+ └── computacion_en_la_nube_CI0159 -> ../Optativas_Generales/computacion_en_la_nube_CI0159
+```
+
+- El material de un optativo se agrega en **`Optativas_Generales/<nombre_curso>_<CODIGO>/`**, con la misma estructura de semestres que los demas cursos.
+- Las carpetas `Enfasis_*_Optativas/` solo contienen **enlaces** (symlinks) a `Optativas_Generales/`, para que el mismo curso aparezca en cada enfasis sin duplicar archivos. **No agregues archivos dentro de `Enfasis_*`**; con agregarlos en `Optativas_Generales/` ya aparecen en todos los enfasis.
+- Si un optativo tambien es parte de la malla (por ejemplo `computabilidad_y_complejidad_CI0124`), su material vive en la carpeta de `Año_<X>/Ciclo_<X>/` y `Optativas_Generales/` solo tiene un enlace hacia ella. En ese caso, agrega los archivos en la carpeta de `Año_<X>`.
+- En Windows, Git puede mostrar estos enlaces como archivos de texto o como borrados. No los modifiques ni los incluyas en tu commit: agrega solo tus archivos (`git add <ruta>`), no `git add .`.
+
+### Organizacion de los archivos
+
+Dentro de cada curso, los **archivos** estan organizados por semestre (`<AAAA>_Semestre_<I|II|III>`) de la siguiente manera:
 
 
-Ruta ejemplo: `Año_1/Ciclo_2/Programacion_I_CI0112/2025_Semestre_I/`
+Ruta ejemplo: `Año_1/Ciclo_2/programacion_i_CI0112/2025_Semestre_I/`
 ```
 2025_Semestre_I/
 ├── Carta_al_Estudiante_CI0112_I_2025.pdf
@@ -109,7 +137,7 @@ Si no sabes usar Git todavia, abri un [Issue](../../issues) con:
 
 5. **Hace commit** de tus cambios:
    ```bash
-   git add .
+   git add "<ruta_del_curso>/2024_Semestre_I/"   # solo tus archivos, no "git add ."
    git commit -m "Agrega examen parcial 1 de CI-1310 - 2024 I ciclo"
    ```
 
@@ -118,14 +146,14 @@ Si no sabes usar Git todavia, abri un [Issue](../../issues) con:
    git push origin agregar/CI-1310-examen-2024-I
    ```
 
-7. **Abri un Pull Request** desde tu fork hacia la rama `main` de este repositorio
+7. **Abri un Pull Request** desde tu fork hacia la rama `master` de este repositorio
 
 ---
 
 ## ¿Que pasa despues?
 
 1. Un mantenedor del repositorio revisara la contribucion
-2. Si todo esta en orden, se aprobará y se unirá a `main`
+2. Si todo esta en orden, se aprobará y se unirá a `master`
 3. Una vez mergeado, **el CI/CD lo despliega automáticamente** en un par de minutos -- no hace falta hacer nada más
 
 El proceso puede de revisión puede tardar algunos dias dependiendo de la disponibilidad.
